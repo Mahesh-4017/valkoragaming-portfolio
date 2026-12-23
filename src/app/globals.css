@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #09090b;
+  --color-surface: #121216;
+  --color-surface-elevated: #19191f;
+  --color-accent: #8b5cf6;
+  --color-accent-light: #a78bfa;
+  --color-ink: #f4f4f5;
+  --color-muted: #a1a1aa;
+  --font-display: var(--font-orbitron), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg: #09090b;
+  --surface: #121216;
+  --surface-elevated: #19191f;
+  --accent: #8b5cf6;
+  --accent-light: #a78bfa;
+  --text-main: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text-main);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--font-orbitron), system-ui, sans-serif;
+}
+
+/* Subtle film grain */
+.noise-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+/* Minimal monochrome subtle grid */
+.cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.14) 3px,
+    rgba(0, 0, 0, 0.14) 4px
+  );
+}
+
+/* Refined accent text (white → soft violet) */
+.neon-text {
+  background: linear-gradient(120deg, #ffffff 0%, #c4b5fd 55%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.neon-text-sunset {
+  color: #f4f4f5;
+}
+
+/* Clean dark surface card */
+.gamer-card {
+  position: relative;
+  background: #121216;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.gamer-card:hover {
+  transform: translateY(-3px);
+  background: #16161c;
+  border-color: rgba(167, 139, 250, 0.45);
+  box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.9);
+}
+
+/* Subtle single-accent border wrapper */
+.neon-border-glow {
+  position: relative;
+  border-radius: 22px;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+}
+
+/* Restrained glitch accent (only subtle shift, not chaotic RGB) */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.glitch::before {
+  color: #a78bfa;
+  z-index: -1;
+  animation: glitchSoft 4.6s infinite steps(2, end);
+}
+
+.glitch::after {
+  color: #f4f4f5;
+  z-index: -2;
+  animation: glitchSoft2 5.2s infinite steps(2, end);
+}
+
+@keyframes glitchSoft {
+  0%, 91%, 100% { transform: translate(0); opacity: 0; }
+  92% { transform: translate(-2px, 0); clip-path: inset(18% 0 60% 0); opacity: 0.65; }
+  94% { transform: translate(2px, 0); clip-path: inset(56% 0 16% 0); opacity: 0.5; }
+}
+
+@keyframes glitchSoft2 {
+  0%, 93%, 100% { transform: translate(0); opacity: 0; }
+  94% { transform: translate(2px, 0); clip-path: inset(34% 0 38% 0); opacity: 0.4; }
+}
+
+.glitch-active::before {
+  animation: glitchSoftFast 1.5s infinite steps(2, end);
+}
+
+.glitch-active::after {
+  animation: glitchSoftFast 1.9s infinite steps(2, end);
+}
+
+@keyframes glitchSoftFast {
+  0%, 72%, 100% { transform: translate(0); opacity: 0; }
+  75% { transform: translate(-3px, 0); clip-path: inset(14% 0 58% 0); opacity: 0.8; }
+  82% { transform: translate(2px, 0); clip-path: inset(52% 0 18% 0); opacity: 0.6; }
+}
+
+/* Blinking red LIVE status (kept specifically for live banner requirement) */
+@keyframes livePulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+  50% { opacity: 0.55; box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+
+.live-dot {
+  animation: livePulse 1.3s ease-in-out infinite;
+}
+
+@keyframes liveBannerGlow {
+  0%, 100% { background-color: rgba(185, 28, 28, 0.96); }
+  50% { background-color: rgba(220, 38, 38, 0.96); }
+}
+
+.live-banner-bg {
+  animation: liveBannerGlow 2.2s ease-in-out infinite;
+}
+
+/* Refined buttons — Light contrast primary & Dark subtle secondary */
+.btn-neon-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.72rem 1.4rem;
+  font-weight: 600;
+  color: #09090b;
+  background: #f4f4f5;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-neon-primary:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+  box-shadow: 0 10px 28px -8px rgba(255, 255, 255, 0.25);
+}
+
+.btn-neon-cyan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.72rem 1.4rem;
+  font-weight: 600;
+  color: #f4f4f5;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-neon-cyan:hover {
+  transform: translateY(-1px);
+  background: rgba(139, 92, 246, 0.16);
+  border-color: rgba(167, 139, 250, 0.55);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8b5cf6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch::before,
+  .glitch::after,
+  .live-dot,
+  .live-banner-bg {
+    animation: none !important;
+  }
+}
