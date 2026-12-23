@@ -84,18 +84,7 @@ export async function POST(request: Request): Promise<Response> {
   try {
     const stream = await openai.responses.create({
       model,
-      service_tier: "default",
       input: formattedInput,
-      text: {
-        format: { type: "text" },
-        verbosity: "medium",
-      },
-      reasoning: {
-        effort: "medium",
-        mode: "standard",
-        summary: "auto",
-      },
-      tools: [],
       stream: true,
       store: false,
     });
